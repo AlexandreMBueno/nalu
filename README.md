@@ -19,6 +19,8 @@ Quatro praias (Waikīkī, Pipeline, Pe‘ahi "Jaws" e Pele's Night), tubos, aér
 | Shift | Mana, com a barra acima da metade |
 | C / P / R / M | Câmera / pausa / recomeçar / som |
 
+**Som** (mar e efeitos) e **Música** têm botões separados no menu e na pausa, ou use as teclas M e N. A tecla H esconde o placar.
+
 Se o jogo ficar lento, mude **Gráficos** para Médio ou Leve no menu. O FPS aparece no canto superior direito.
 
 Precisa de um navegador com WebGL2 (aceleração gráfica ativada). Melhor com teclado.
