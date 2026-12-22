@@ -77,8 +77,8 @@ const SH = {
      float d=max(dot(n,uSun),0.),w=dot(n,uSun)*.5+.5; vec3 amb=mix(uHor*.32+uLow*.12,uTop*.5+uHor*.35,n.y*.5+.5)+.05;
      vec3 c=b*(amb+uSunC*(d*.85+w*w*.18)*uShade); c+=uSunC*pow(1.-max(dot(n,v),0.),3.)*.22*uShade*uTint.a; c+=uSunC*pow(max(dot(reflect(-v,n),uSun),0.),40.)*.5*uTint.a*uShade;
      c+=C.a*b*(2.2+.6*sin(uTime*2.+P.y*.1)); vec3 g=fog(c,uCam+(P-uCam)*uFogK); o=vec4(tone(mix(g,c,C.a*.8)),1.); }`],
-  part: [`layout(location=0) in vec4 p; layout(location=1) in vec4 c; uniform mat4 uVP; uniform float uPx; out vec4 C; out vec3 P; out float R;
-    void main(){ P=p.xyz; C=c; gl_Position=uVP*vec4(p.xyz,1.); gl_PointSize=clamp(p.w*uPx/gl_Position.w,1.,420.); R=fract(p.w*7.3+float(gl_VertexID)*.37); C.a*=smoothstep(.6+p.w*1.5,3.+p.w*6.,gl_Position.w); }`,
+  part: [`layout(location=0) in vec4 p; layout(location=1) in vec4 c; uniform mat4 uVP; uniform float uPx; uniform vec3 uFocus; out vec4 C; out vec3 P; out float R;
+    void main(){ P=p.xyz; C=c; gl_Position=uVP*vec4(p.xyz,1.); gl_PointSize=clamp(p.w*uPx/gl_Position.w,1.,420.); R=fract(p.w*7.3+float(gl_VertexID)*.37); C.a*=smoothstep(.6+p.w*1.5,3.+p.w*6.,gl_Position.w); vec3 fd=uFocus-uCam,e=p.xyz-uCam; float ft=dot(e,fd)/dot(fd,fd); C.a*=mix(1.,smoothstep(.5+p.w*.45,1.5+p.w*1.1,length(e-fd*ft)),(1.-smoothstep(1.,1.06,ft))*.93); }`,
     `in vec4 C; in vec3 P; in float R; out vec4 o; void main(){ vec2 q=gl_PointCoord*2.-1.; float r=dot(q,q); if(r>1.) discard;
      float t=texture(uTex,gl_PointCoord*.17+R).b; float t2=texture(uTex,gl_PointCoord*.33+R*3.1).a; float a=C.a*(C.r>1.5?1.-r:pow(1.-r,1.3)*smoothstep(.16,.74,t*.55+t2*.45+(1.-r)*.16)*1.25); float l=.75-q.y*.22;
      vec3 c=C.rgb*(grey(uHor*.40+uTop*.26+.08,.5)*(.8+.3*l)+uSunC*(.36*l*l+.26*pow(max(dot(normalize(P-uCam),uSun),0.),4.))); if(C.r>1.5) c=C.rgb;
