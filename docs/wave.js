@@ -18,7 +18,9 @@ export const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 export const lerp = (a, b, k) => a + (b - a) * k;
 export const smooth = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
 
-const NX = 240, TS = [];
+const NX = 224, TS = [];
+const ST = Float32Array.from({ length: 4097 }, (_, i) => Math.sin(i / 4096 * Math.PI * 2)), fs = v => { v *= 651.8986469; const i = Math.floor(v), k = i & 4095; return ST[k] + (ST[k + 1] - ST[k]) * (v - i); }; // fast table sine
+
 { // cross-section sampling: dense on face, lip and crown
   const seg = (a, b, n) => { for (let i = 0; i < n; i++) TS.push(a + (b - a) * i / n); };
   seg(1, 4, 14); seg(4, 6, 12); seg(6, 11, 32); seg(11, 15, 30); seg(15, 18, 14); seg(18, 20, 12); TS.push(20);
@@ -59,10 +61,10 @@ export class Wave {
   chop(x, z, t, o) { // small displacement; o.y/o.z are modified
     const T = this.time, flat = 1 - smooth(4, 6, t) * (1 - smooth(16, 18.5, t));
     const a = (.05 + .2 * flat) * this.chopAmp;
-    o.y += a * (Math.sin(x * .31 + T * 1.1 + z * .13) + .7 * Math.sin(z * .47 - T * 1.4 + x * .17) + .45 * Math.sin(x * .9 - z * .6 + T * 2.1));
+    o.y += a * (fs(x * .31 + T * 1.1 + z * .13) + .7 * fs(z * .47 - T * 1.4 + x * .17) + .45 * fs(x * .9 - z * .6 + T * 2.1));
     if (this.white > .01 && t > 5 && t < 18) {
       const w = this.white * smooth(5, 6.5, t) * (1 - smooth(16, 18, t)) * this.H * .05;
-      const n = Math.sin(x * 1.3 + T * 5 + t * 2.1) * Math.sin(t * 3.7 - T * 7 + x * .4) + .6 * Math.sin(x * 2.9 - T * 9 + t * 5) + .8 * Math.sin(x * .55 + T * 2.3);
+      const n = fs(x * 1.3 + T * 5 + t * 2.1) * fs(t * 3.7 - T * 7 + x * .4) + .6 * fs(x * 2.9 - T * 9 + t * 5) + .8 * fs(x * .55 + T * 2.3);
       o.y += w * n; o.z += w * n * .8;
     }
   }
