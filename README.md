@@ -24,11 +24,3 @@ Quatro praias (Waikīkī, Pipeline, Pe‘ahi "Jaws" e Pele's Night), tubos, aér
 Se o jogo ficar lento, mude **Gráficos** para Médio ou Leve no menu. O FPS aparece no canto superior direito.
 
 Precisa de um navegador com WebGL2 (aceleração gráfica ativada). Melhor com teclado.
-
-## Rodar localmente
-
-```bash
-node server.js
-```
-
-Depois abra http://localhost:5000. O jogo fica na pasta `docs/`, que o GitHub Pages publica.
