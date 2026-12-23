@@ -1,26 +1,9 @@
-# 🌊 NALU: Big Wave Hawai‘i
+# NALU
 
-![NALU](docs/cover.jpg)
+[![NALU](docs/cover.jpg)](https://alexandrembueno.github.io/nalu/)
 
-Jogo 3D de surfe em ondas gigantes, direto no navegador.
+**[▶ Jogar no navegador](https://alexandrembueno.github.io/nalu/)**
 
-**▶ Jogar: https://alexandrembueno.github.io/nalu/**
+Surfe em ondas gigantes no Havaí. Entre em tubos, mande aéreos e convença os juízes em quatro praias, de Waikīkī a Jaws. Tem desafios, pranchas para liberar e modo infinito, no computador ou no celular.
 
-Quatro praias (Waikīkī, Pipeline, Pe‘ahi "Jaws" e Pele's Night), tubos, aéreos, juízes e baterias de três ondas. Tem 12 desafios com estrelas, pranchas para liberar, modo infinito, foto do melhor momento e controles de toque no celular. Em português e inglês. A onda, as ilhas, os surfistas e a música são gerados por código, em WebGL2 e Web Audio, sem bibliotecas.
-
-## Controles
-
-| Tecla | Ação |
-|---|---|
-| ← / → | Subir / descer a parede da onda |
-| ↑ | Agachar e ganhar velocidade |
-| ↓ | Frear para entrar no tubo |
-| Espaço | Aéreo perto da crista; no ar, ← / → giram, ↓ dá backflip e ↑ segura a prancha |
-| Shift | Mana, com a barra acima da metade |
-| C / P / R / M | Câmera / pausa / recomeçar / som |
-
-**Som** (mar e efeitos) e **Música** têm botões separados no menu e na pausa, ou use as teclas M e N. A tecla H esconde o placar.
-
-Se o jogo ficar lento, mude **Gráficos** para Médio ou Leve no menu. O FPS aparece no canto superior direito.
-
-Precisa de um navegador com WebGL2 (aceleração gráfica ativada). Melhor com teclado.
+Feito testando os modelos mais novos do Claude e da OpenAI.
